@@ -1,0 +1,60 @@
+#include <stdio.h>
+#include <limits.h>
+
+int main() {
+    int numbers;
+    int count = 0;
+    int sum = 0;
+    double avg = 0.0;
+    int max = INT_MIN;
+    int min = INT_MAX;
+    int count1_50 = 0;
+    int count2_50 = 0;
+    printf("Enter number (0 to stop): ");
+    scanf("%d", &numbers);
+
+    while (numbers > 0) {
+        if (numbers < 0) {
+            printf("Negative numbers are not allowed. Please try again.\n");
+        
+        } else {
+         
+            sum += numbers;
+            count++;
+
+            if (numbers > max) {
+                max = numbers;
+            }
+            if (numbers < min) {
+                min = numbers;
+            }
+            if (numbers >50) {
+                count1_50++;
+            }
+            if (numbers <50)
+            {
+                 count2_50++;
+            }
+        }
+
+        printf("Enter number (0 to stop): ");
+        scanf("%d", &numbers);
+    }
+
+    if (count > 0) {
+        avg = (double)sum / count;
+        printf("\nResults:\n");
+        printf("Count: %d\n", count);
+        printf("Sum: %d\n", sum);
+        printf("Average: %.2f\n", avg);
+        printf("Max: %d\n", max);
+        printf("Min: %d\n", min);
+        printf("Big 50: %d\n", count1_50 );
+        printf("Big 50: %d\n", count2_50 );
+
+    } else {
+        printf("No positive numbers entered.\n");
+    }
+
+    return 0;
+}
